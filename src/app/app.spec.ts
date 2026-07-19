@@ -14,10 +14,22 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
+  it('Debe tener el título correcto', () => {
+  const app = new App();
+
+  expect(app.titulo).toBe('Laboratorio de PWA');
+});
+
   it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, laboratorio-pwa');
-  });
+  const fixture = TestBed.createComponent(App);
+
+  fixture.detectChanges();
+
+  await fixture.whenStable();
+
+  const compiled = fixture.nativeElement as HTMLElement;
+
+  expect(compiled.querySelector('h3')?.textContent)
+    .toContain('Laboratorio de PWA');
+});
 });
